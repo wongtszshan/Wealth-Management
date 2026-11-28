@@ -1,7 +1,7 @@
 {
   "name": "澄理 · Wealth Management",
   "short_name": "澄理",
-  "description": "SGD / CNY 双币种个人财务与预算管理",
+  "description": "SGD / CNY / HKD 多币种个人财务与预算管理",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f5f6f4",
