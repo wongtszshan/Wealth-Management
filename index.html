@@ -350,11 +350,24 @@ details.more-menu>summary::-webkit-details-marker{display:none}
 .tx-amt{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;color:#25393d}
 .tx-amt.income{color:#288066}
 @media(min-width:741px){.tx-row{padding:12px 10px;grid-template-columns:38px minmax(0,1fr) auto}.tx-main small{white-space:normal}}
+
+/* v2.4.0 family balances */
+.scope-seg{display:inline-flex;gap:3px;padding:3px;margin-bottom:14px;background:#ffffff1f;border-radius:11px}
+.scope-seg button{border:0;background:none;color:#cfe6df;font:inherit;font-size:13px;font-weight:700;padding:8px 14px;min-height:38px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.scope-seg button.active{background:#fff;color:#1d4a43}
+.scope-seg button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.stale-tag{display:block;width:fit-content;margin:6px 0 2px;padding:2px 8px;border-radius:999px;background:#fbefe2;color:#a05c2e;font-size:11px;font-weight:700;vertical-align:2px}
+.family-hist{display:grid;border:1px solid #e6ece9;border-radius:12px;overflow:hidden}
+.family-hist-row{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid #eef2f0;font-size:13px;font-variant-numeric:tabular-nums}
+.family-hist-row:last-child{border-bottom:0}
+.family-hist-row span{color:#6d827e}.family-hist-row small{font-size:12px;color:#8a9b98;min-width:84px;text-align:right}
+.family-hist-row small.up{color:#288066}.family-hist-row small.down{color:#a2544e}
+@media(max-width:740px){.family-head{flex-wrap:wrap;gap:10px}.family-head .toolbar{width:100%}}
 </style>
 </head>
 <body>
 <div class="app">
-<aside class="side"><div class="brand"><div class="logo">澄</div><div><strong>澄理</strong><small>WEALTH MANAGEMENT</small></div></div><nav class="nav" id="sidenav"></nav><div class="side-foot">PRIVATE FINANCE WORKSPACE<br><b id="sideStatus">● 本地账本</b><br>SGD · CNY · HKD 多币种<br><span style="opacity:.65">Version 2.3.1</span></div></aside>
+<aside class="side"><div class="brand"><div class="logo">澄</div><div><strong>澄理</strong><small>WEALTH MANAGEMENT</small></div></div><nav class="nav" id="sidenav"></nav><div class="side-foot">PRIVATE FINANCE WORKSPACE<br><b id="sideStatus">● 本地账本</b><br>SGD · CNY · HKD 多币种<br><span style="opacity:.65">Version 2.4.0</span></div></aside>
 <main>
 <div class="top"><div><div class="eyebrow" id="eyebrow">PERSONAL FINANCE</div><h1 id="pageTitle">财富总览</h1><div class="muted" id="pageSubtitle">掌握净资产、资产配置与现金流的整体状况。</div></div><div class="topright"><div class="wealth-header-switch wealth-total-switch hidden" role="group" aria-label="财富总览汇总显示币种"><button type="button" class="wealth-unit-option active" data-wealth-unit="SGD" aria-pressed="true" onclick="setWealthUnit('SGD')">S$ SGD</button><button type="button" class="wealth-unit-option" data-wealth-unit="CNY" aria-pressed="false" onclick="setWealthUnit('CNY')">¥ CNY</button><button type="button" class="wealth-unit-option" data-wealth-unit="HKD" aria-pressed="false" onclick="setWealthUnit('HKD')">HK$ HKD</button></div><div class="currency-switch" role="group" aria-label="显示币种"><button type="button" class="currency-option active" data-currency="SGD" aria-pressed="true" onclick="setCurrency('SGD')">S$ <span>SGD</span></button><button type="button" class="currency-option" data-currency="CNY" aria-pressed="false" onclick="setCurrency('CNY')">¥ <span>CNY</span></button><button type="button" class="currency-option" data-currency="HKD" aria-pressed="false" onclick="setCurrency('HKD')">HK$ <span>HKD</span></button></div><button class="btn primary new-entry-btn" id="primaryQuickAction" onclick="quickAction()">＋ 记一笔</button></div></div>
 <section class="section" id="wealth">
@@ -362,6 +375,7 @@ details.more-menu>summary::-webkit-details-marker{display:none}
 <div class="row wealth-totals-heading" style="margin-top:16px"><div><div class="section-title">资产汇总</div><div class="section-sub">仅切换下方汇总金额的显示币种；各账户与持仓仍保持原币种</div></div><div class="wealth-total-switch" role="group" aria-label="资产汇总显示币种"><button type="button" data-wealth-unit="SGD" class="wealth-unit-option active" aria-pressed="true" onclick="setWealthUnit('SGD')">S$ SGD</button><button type="button" data-wealth-unit="CNY" class="wealth-unit-option" aria-pressed="false" onclick="setWealthUnit('CNY')">¥ CNY</button><button type="button" class="wealth-unit-option" data-wealth-unit="HKD" aria-pressed="false" onclick="setWealthUnit('HKD')">HK$ HKD</button></div></div><div id="wealthTotals" class="grid4" style="margin-top:12px"></div><div class="fx-bar"><div><b>折算汇率</b><span id="fxSummary"></span><small>由你手动填写，仅用于估算净资产</small></div><button class="btn small" onclick="openFx()">设置汇率</button></div><div class="card" style="margin-top:16px"><div class="section-title">资产配置</div><div class="section-sub">已录入现金与股票的结构；待设置汇率时不强行生成比例</div><div id="wealthComposition" style="margin-top:16px"></div></div>
 <div class="card" style="margin-top:16px"><div class="row"><div><div class="section-title">财务健康指标</div><div class="section-sub">根据实际录入数据计算，不使用缺乏依据的健康评分。</div></div><button class="btn small" onclick="openHealthSettings()">设置必要支出</button></div><div id="healthMetrics" class="wealth-home-grid" style="margin-top:14px"></div></div><div class="section-title" style="margin-top:25px">银行现金与活期存款</div><div id="cashCards" class="wealth-card-list"></div><div class="row" style="margin-top:25px"><div><div class="section-title">现金管理类理财</div><div class="section-sub">独立于银行卡余额，收益不固定；只按当前持仓金额计入资产。</div></div><button class="btn" onclick="openCash(null,'cash_management')">＋ 理财产品</button></div><div id="cashManagementCards" class="wealth-card-list"></div>
 <div class="row" style="margin-top:26px"><div class="section-title">负债</div><button class="btn" onclick="openLiability()">＋ 录入负债</button></div><div id="liabilityCards" class="wealth-card-list"></div>
+<div class="row family-head" style="margin-top:26px"><div><div class="section-title" id="familyTitle">家属账户</div><div class="section-sub" id="familySummary"></div></div><div class="toolbar"><button class="btn small ghost" onclick="editFamilyLabel()">修改称呼</button><button class="btn" onclick="openFamilyAccount()">＋ 家属账户</button></div></div><div id="familyCards" class="wealth-card-list"></div>
 <div class="note" style="margin-top:17px">账户余额采用截至记录日期的手动快照。房贷关联只扣除经核实的还款本金，利息及费用计为住房支出；不会再次扣减银行现金余额。已早于或等于贷款余额日期的历史扣款不能再次减少本金，避免重复计算。信用卡还款、银行转账、证券买入卖出不能同时作为普通消费或收入重复计入净资产。银行账户请仅使用昵称，不填写完整卡号。</div></section>
 <section class="section" id="portfolio"><div class="row"><div><div class="section-title">股票与投资持仓</div><div class="section-sub">基于起始持仓和后续买卖记录计算数量、成本、已实现及未实现盈亏。</div></div><div class="toolbar"><button class="btn" onclick="openHolding()">＋ 建立持仓</button><button class="btn primary" onclick="openInvestmentTrade()">＋ 买入 / 卖出</button></div></div><div class="card compact" style="margin:12px 0"><div class="row"><div><strong>股票行情</strong><div class="section-sub">手动更新持仓估值，报价可能延迟，不改变券商报告净值。</div></div><button class="btn primary" id="refreshQuotesBtn" onclick="refreshHoldingQuotes()">↻ 刷新股价</button></div><label style="display:flex;align-items:center;gap:7px;margin-top:9px;font-size:12px"><input type="checkbox" id="quoteDirectConsent" style="width:auto" checked onchange="setQuoteDirect(this.checked)"> 美股、港股由浏览器直连腾讯 / 东方财富行情（仅发送股票代码，无需云端）</label><label style="display:flex;align-items:center;gap:7px;margin-top:9px;font-size:12px"><input type="checkbox" id="quoteRelayConsent" style="width:auto" onchange="setQuoteRelayConsent(this.checked)"> 允许 Yahoo 行情通过 cors.dev 转发（仅股票代码）</label><div class="status" id="quoteStatus" role="status" style="margin-top:8px">尚未刷新</div></div><div id="brokerageAccountsList" class="brokerage-accounts-list"></div><div id="portfolioTotals" class="grid4" style="margin-top:16px"></div><div id="holdingsCards" class="wealth-card-list"></div><div class="card" style="margin-top:18px"><div class="row"><div><div class="section-title">股票交易记录</div><div class="section-sub">每次买入、卖出、分红独立保存，不再直接覆盖历史持仓。</div></div></div><div id="investmentTradesList" class="investment-trade-list"></div></div>
 <div class="card investment-import-panel" style="margin-top:18px">
@@ -711,7 +725,7 @@ async function cloudRequest(path,method="GET",body){const r=await fetch(API+path
 function renderCloudState(){$("cloudLogin").classList.toggle("hidden",!!session);$("cloudConnected").classList.toggle("hidden",!session);if(!session)$("syncState").textContent="尚未连接云端";}
 async function cloudLogin(){const pass=$("appPassword").value;const state=$("syncState");state.textContent="正在验证连接…";try{const x=await cloudRequest("/api/login","POST",{password:pass});session=x.token;localStorage.setItem(SESSION_KEY,session);$("appPassword").value="";renderCloudState();state.textContent="登录成功 · 正在获取云端账本";await syncPull(false)}catch(e){state.textContent="连接失败："+e.message}}
 function cloudLogout(){session="";cloudReady=false;cloudVersion=null;localStorage.removeItem(SESSION_KEY);renderCloudState();toast("已退出云端登录，本地数据保留")}
-function hasLocalRecords(){return db.transactions.length>0||db.budgets.length>0||["cashAccounts","holdings","liabilities","wealthSnapshots","financialGoals","futurePayments","loanRepayments","investmentTrades","brokerageAccounts"].some(k=>wealthArray(k).length>0)||Object.values(db.fxRates||{}).some(Boolean)}
+function hasLocalRecords(){return db.transactions.length>0||db.budgets.length>0||["cashAccounts","holdings","liabilities","wealthSnapshots","financialGoals","futurePayments","loanRepayments","investmentTrades","brokerageAccounts","familyAccounts"].some(k=>wealthArray(k).length>0)||Object.values(db.fxRates||{}).some(Boolean)}
 function safeRemoteAdoption(local,remote){
  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  const stripLink=x=>{const y={...x};delete y.accountId;return y};
@@ -719,7 +733,8 @@ function safeRemoteAdoption(local,remote){
   const la=Array.isArray(local[key])?local[key]:[],ra=Array.isArray(remote[key])?remote[key]:[];
   return la.every(t=>{const u=ra.find(x=>x.id===t.id);return !!u&&(ignoreLink?same(stripLink(t),stripLink(u))&&(!t.accountId||t.accountId===u.accountId):same(t,u))});
  };
- if(!subset("transactions",true)||!subset("budgets")||!subset("holdings")||!subset("liabilities")||!subset("financialGoals")||!subset("futurePayments")||!subset("wealthSnapshots")||!subset("balanceReconciliations")||!subset("loanRepayments")||!subset("investmentTrades")||!subset("brokerageAccounts"))return false;
+ if(!subset("transactions",true)||!subset("budgets")||!subset("holdings")||!subset("liabilities")||!subset("financialGoals")||!subset("futurePayments")||!subset("wealthSnapshots")||!subset("balanceReconciliations")||!subset("loanRepayments")||!subset("investmentTrades")||!subset("brokerageAccounts")||!subset("familyAccounts"))return false;
+ if(!same(local.familyLabel??null,remote.familyLabel??null))return false;
  if(!same(local.savings||{},remote.savings||{}))return false;
  if(!same(local.fxRates||{},remote.fxRates||{}))return false;
  if(!same(local.monthChecks||{},remote.monthChecks||{}))return false;
@@ -850,11 +865,57 @@ function wealthRollup(){
  return {rows,by,byAsset,missing,total:missing.length?null:sum}
 }
 function wealthMoney(v){return v===null?"待设置汇率":cashValue("SGD",v)}
+function familyLabel(){return String(db.familyLabel||"").trim()||"家属"}
+function familyTotal(){const list=wealthArray("familyAccounts"),missing=[];let sum=0;for(const a of list){const v=convertSGD(Number(a.balance)||0,a.currency);if(v===null){if(Number(a.balance)&&!missing.includes(a.currency))missing.push(a.currency)}else sum+=v}return {total:missing.length?null:sum,missing,count:list.length}}
+function daysSince(d){const t=Date.parse(d);return Number.isFinite(t)?Math.floor((Date.parse(localToday())-t)/86400000):null}
+function renderFamily(){
+ const el=$("familyCards");if(!el)return;const list=wealthArray("familyAccounts"),f=familyTotal(),label=familyLabel();
+ $("familyTitle").textContent=label+"的账户";
+ $("familySummary").innerHTML=list.length?'合计 <b>'+esc(f.total===null?"需补充 "+f.missing.join("、")+" 兑 SGD 汇率":showWealthTotal(f.total))+'</b> · 只记余额，不计入你的净资产':'只记余额，不记流水；不计入你的净资产，可在财富总览切换查看。';
+ el.innerHTML=list.length?list.map(a=>{const d=daysSince(a.asOf),stale=d!==null&&d>90,v=esc(a.id);return '<div class="wealth-card"><b>'+esc(a.name)+'</b>'+(stale?'<span class="stale-tag">超过 3 个月未校对</span>':'')+'<div class="wealth-amount">'+cashValue(a.currency,a.balance)+'</div><div class="wealth-foot">'+esc(a.currency)+' · 截至 '+esc(a.asOf||"未标注")+(d!==null?' · 上次校对 '+(d<=0?"今天":d+" 天前"):'')+'</div><div class="cash-card-actions"><button class="btn small primary" onclick="openFamilyCheck(\''+v+'\')">校对余额</button>'+moreMenu([moreItem("编辑账户","openFamilyAccount(\'"+v+"\')"),moreItem("删除账户","deleteFamilyAccount(\'"+v+"\')",true)])+'</div></div>'}).join(""):emptyCard("还没有录入"+label+"的账户。只需填写账户名称、币种和当前余额。");
+}
+function openFamilyAccount(itemId){
+ const x=wealthArray("familyAccounts").find(a=>a.id===itemId)||{name:"",currency:"SGD",balance:"",asOf:localToday(),note:""};
+ openModal(itemId?"编辑"+familyLabel()+"的账户":"新增"+familyLabel()+"的账户",'<form id="familyForm" class="form-grid">'+
+ '<label class="wide"><span class="field-label">账户昵称</span><input class="field" name="name" required maxlength="80" value="'+esc(x.name)+'" placeholder="例如：储蓄账户"></label>'+
+ '<label><span class="field-label">币种</span><select class="field" name="currency">'+opts(ALL_CCYS,x.currency)+'</select></label>'+
+ (itemId?'':'<label><span class="field-label">当前余额</span><input class="field" type="number" inputmode="decimal" required min="0" step="0.01" name="balance" value="'+esc(x.balance)+'"></label><label><span class="field-label">余额截至日期</span><input class="field" type="date" required name="asOf" value="'+esc(x.asOf)+'"></label>')+
+ '<label class="wide"><span class="field-label">备注（可选）</span><input class="field" name="note" maxlength="150" value="'+esc(x.note||"")+'"></label>'+
+ (itemId?'<div class="wide note">余额请用卡片上的「校对余额」更新，这样会保留每次校对的记录。</div>':'<div class="wide note">只记录余额，不产生任何流水，也不计入你自己的净资产。请仅填写账户昵称，不要填写完整卡号。</div>')+
+ '<div class="wide toolbar" style="justify-content:flex-end"><button class="btn primary" type="submit">保存</button></div></form>');
+ $("familyForm").onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));db.familyAccounts=wealthArray("familyAccounts");
+  if(itemId){const a=db.familyAccounts.find(a=>a.id===itemId);if(!a)return;a.name=d.name.trim();a.currency=d.currency;a.note=d.note||""}
+  else{if(!numValid(d.balance)||!validISO(d.asOf)){toast("请填写有效余额和日期");return}const bal=Number(d.balance);db.familyAccounts.push({id:id(),name:d.name.trim(),currency:d.currency,balance:bal,asOf:d.asOf,note:d.note||"",history:[{date:d.asOf,balance:bal}]})}
+  save();closeModal();toast(familyLabel()+"的账户已保存")}
+}
+function openFamilyCheck(itemId){
+ const a=wealthArray("familyAccounts").find(x=>x.id===itemId);if(!a)return;
+ const hist=(Array.isArray(a.history)?a.history:[]).slice().sort((p,q)=>q.date.localeCompare(p.date));
+ const rows=hist.slice(0,8).map((h,i)=>{const prev=hist[i+1],diff=prev?Number(h.balance)-Number(prev.balance):null;return '<div class="family-hist-row"><span>'+esc(h.date)+'</span><b>'+cashValue(a.currency,h.balance)+'</b><small class="'+(diff>0?"up":diff<0?"down":"")+'">'+(diff===null?"首次记录":(diff>=0?"+":"−")+sym(a.currency)+fmtNumber(Math.abs(diff)))+'</small></div>'}).join("");
+ openModal("校对余额 · "+a.name,'<form id="familyCheckForm" class="form-grid">'+
+ '<label><span class="field-label">当前余额（'+esc(a.currency)+'）</span><input class="field" name="balance" type="number" inputmode="decimal" min="0" step="0.01" required value="'+esc(a.balance)+'"></label>'+
+ '<label><span class="field-label">校对日期</span><input class="field" name="date" type="date" required value="'+esc(localToday())+'"></label>'+
+ (rows?'<div class="wide"><span class="field-label">校对记录</span><div class="family-hist">'+rows+'</div></div>':'')+
+ '<div class="wide toolbar" style="justify-content:flex-end"><button class="btn primary" type="submit">保存校对</button></div></form>');
+ $("familyCheckForm").onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(!numValid(d.balance)||!validISO(d.date)){toast("请填写有效余额和日期");return}
+  const bal=Number(d.balance);a.history=(Array.isArray(a.history)?a.history:[]).filter(h=>h.date!==d.date);a.history.push({date:d.date,balance:bal});a.history.sort((p,q)=>p.date.localeCompare(q.date));
+  const latest=a.history[a.history.length-1];a.balance=latest.balance;a.asOf=latest.date;save();closeModal();toast("已记录 "+d.date+" 的余额")}
+}
+function deleteFamilyAccount(itemId){const a=wealthArray("familyAccounts").find(x=>x.id===itemId);if(!a)return;if(!confirm("删除「"+a.name+"」及其全部校对记录？此操作无法撤销。"))return;db.familyAccounts=wealthArray("familyAccounts").filter(x=>x.id!==itemId);save();toast("已删除")}
+function editFamilyLabel(){
+ openModal("家属称呼",'<form id="familyLabelForm" class="form-grid"><label class="wide"><span class="field-label">怎么称呼这位家属</span><input class="field" name="label" maxlength="20" value="'+esc(db.familyLabel||"")+'" placeholder="家属"></label><div class="wide note">只用于页面显示，例如「妈妈」「先生」。留空则显示「家属」。</div><div class="wide toolbar" style="justify-content:flex-end"><button class="btn primary" type="submit">保存</button></div></form>');
+ $("familyLabelForm").onsubmit=e=>{e.preventDefault();const v=String(new FormData(e.target).get("label")||"").trim().slice(0,20);db.familyLabel=v||undefined;if(!v)delete db.familyLabel;save();closeModal();toast("称呼已更新")}
+}
+function wealthScope(){try{const v=localStorage.getItem("wealth-scope");return ["self","family","all"].includes(v)?v:"self"}catch(e){return "self"}}
+function setWealthScope(v){try{localStorage.setItem("wealth-scope",v)}catch(e){}renderWealthHome()}
 function renderWealthHome(){
  const w=wealthRollup(),any=w.rows.length>0;
  const coverage=wealthArray("cashAccounts").length+" 个现金账户 · "+wealthArray("holdings").length+" 项持仓 · "+wealthArray("liabilities").length+" 项负债";
  const cashCount=wealthArray("cashAccounts").filter(x=>numValid(x.balance)).length;
- $("wealthHome").innerHTML='<div class="wealth-home"><div class="wealth-hero"><div class="eyebrow" style="color:#b8d9d0">PERSONAL NET WORTH</div><div class="section-sub">估算净资产（统一折算 '+wealthDisplayUnit+'）</div><h2>'+(any?esc(showWealthTotal(w.total)):"尚未录入资产")+'</h2><div class="hint">'+esc(w.missing.length?"需补充 "+w.missing.join("、")+" 兑 SGD 的汇率，才能计算跨币种合计":coverage+" · 券商有报告净值时按账户整体计入，账户内持仓不会重复累加")+'</div><div class="toolbar"><button class="btn" onclick="go(\'wealth\')">管理资产与负债 ↗</button><button class="btn" onclick="go(\'reports\')">查看财富报告 ↗</button></div></div><div class="wealth-home-grid">'+
+ const fam=familyTotal(),hasFam=fam.count>0,scope=hasFam?wealthScope():"self",flabel=familyLabel(),allTotal=w.total===null||fam.total===null?null:w.total+fam.total,famMissing=fam.missing.length?"需补充 "+fam.missing.join("、")+" 兑 SGD 的汇率":"";
+ const scopeSeg=hasFam?'<div class="scope-seg" role="radiogroup" aria-label="查看范围">'+[["self","我的"],["family",flabel],["all","合计"]].map(([v,l])=>'<button type="button" role="radio" aria-checked="'+(scope===v)+'" class="'+(scope===v?"active":"")+'" onclick="setWealthScope(\''+v+'\')">'+esc(l)+'</button>').join("")+'</div>':'';
+ const hero=scope==="family"?{eb:"FAMILY BALANCE",sub:flabel+"的资金（只记余额，统一折算 "+wealthDisplayUnit+"）",h:showWealthTotal(fam.total),hint:famMissing||fam.count+" 个账户 · 不计入你的净资产"}:scope==="all"?{eb:"COMBINED",sub:"我和"+flabel+"的资金合计（统一折算 "+wealthDisplayUnit+"）",h:showWealthTotal(allTotal),hint:(w.missing.length||fam.missing.length)?"需补充汇率后才能合计":"我的净资产 "+showWealthTotal(w.total)+" ＋ "+flabel+" "+showWealthTotal(fam.total)}:{eb:"PERSONAL NET WORTH",sub:"估算净资产（统一折算 "+wealthDisplayUnit+"）",h:any?showWealthTotal(w.total):"尚未录入资产",hint:w.missing.length?"需补充 "+w.missing.join("、")+" 兑 SGD 的汇率，才能计算跨币种合计":coverage+" · 券商有报告净值时按账户整体计入，账户内持仓不会重复累加"};
+ $("wealthHome").innerHTML='<div class="wealth-home"><div class="wealth-hero">'+scopeSeg+'<div class="eyebrow" style="color:#b8d9d0">'+hero.eb+'</div><div class="section-sub">'+esc(hero.sub)+'</div><h2>'+esc(hero.h)+'</h2><div class="hint">'+esc(hero.hint)+'</div><div class="toolbar"><button class="btn" onclick="go(\'wealth\')">管理资产与负债 ↗</button><button class="btn" onclick="go(\'reports\')">查看财富报告 ↗</button></div></div><div class="wealth-home-grid">'+
  [["银行现金账户",cashCount+" 个","需要手动更新余额"],["股票持仓",wealthArray("holdings").length+" 项","USD / SGD / HKD 估值"],["未偿负债",wealthArray("liabilities").length+" 项","从净资产中扣除"]].map(x=>'<div class="wealth-stat"><small>'+x[0]+'</small><b>'+x[1]+'</b><small>'+x[2]+'</small></div>').join("")+'</div></div>';
 }
 function cashFormTitle(x){return x?"编辑现金账户":"新增现金账户"}
@@ -1170,7 +1231,7 @@ function moreMenu(items){return '<details class="more-menu"><summary class="btn 
 document.addEventListener("click",e=>{document.querySelectorAll("details.more-menu[open]").forEach(d=>{if(!d.contains(e.target))d.removeAttribute("open")})});
 function cashAccountActions(x){const v=esc(x.id);return '<div class="cash-card-actions" role="group" aria-label="现金账户操作"><button class="btn small" onclick="openCash(\''+v+'\')">编辑</button><button class="btn small" onclick="showAccountTransactions(\''+v+'\')">流水</button>'+moreMenu([moreItem("余额校对","openBalanceReconcile(\''+v+'\')"),moreItem("删除账户","deleteWealthRecord(\'cash\',\''+v+'\')",true)])+'</div>'}
 function renderWealth(){
- const w=wealthRollup(),hasAssets=w.rows.length>0;
+ renderFamily();const w=wealthRollup(),hasAssets=w.rows.length>0;
  $("wealthTotals").innerHTML=[["资产总额",w.missing.length?"汇率待补":showWealthTotal(w.byAsset.cash+w.byAsset.cash_management+w.byAsset.brokerage+w.byAsset.brokerage_cash+w.byAsset.stocks),"银行现金 + 理财 + 券商账户（按报表或已知明细，不重复累计）"],["负债总额",w.missing.length?"汇率待补":showWealthTotal(Math.abs(w.byAsset.debt)),"未偿余额"],["估算净资产",hasAssets?showWealthTotal(w.total):"尚未录入","资产 − 负债"],["录入覆盖",w.rows.length+" 项","以最后录入的快照为准"]].map(([k,v,t],i)=>'<div class="card stat '+(i===2?"hero":"")+'"><div class="label">'+k+'</div><div class="value" style="font-size:clamp(17px,2.2vw,25px)">'+esc(v)+'</div><div class="meta">'+esc(t)+'</div></div>').join("");
  const ratesNow=rates();$("fxSummary").textContent=FX_CCYS.map(c=>c+"→SGD："+(ratesNow[c]>0?ratesNow[c]:"未设置")).join(" · ")+" · 汇率日期："+(db.fxRates?.asOf||"未记录");
  const cash=w.byAsset.cash,managed=w.byAsset.cash_management,brokerCash=w.byAsset.brokerage_cash,broker=w.byAsset.brokerage,stocks=w.byAsset.stocks,denom=cash+managed+brokerCash+broker+stocks;
@@ -1328,13 +1389,13 @@ function renderReports(){
  const monthly=new Map();for(const x of snapshots){if(!monthly.has(x.month)&&x.netWorthSGD!==null&&Number.isFinite(Number(x.netWorthSGD)))monthly.set(x.month,x)}const visible=[...monthly.values()].sort((a,b)=>a.month.localeCompare(b.month)).slice(-12);
  const max=Math.max(1,...visible.map(x=>Math.max(0,Number(x.netWorthSGD)))),min=Math.min(0,...visible.map(x=>Number(x.netWorthSGD)));
  $("snapshotTrend").innerHTML=visible.length?'<div class="snapshot-bars">'+visible.map(x=>'<div class="snapshot-col"><div class="snapshot-value">'+esc(cashValue("SGD",x.netWorthSGD))+'</div><div class="snapshot-pillar" style="height:'+Math.max(5,Math.round(Math.max(0,Number(x.netWorthSGD))/(max-min)*125))+'px"></div><small>'+esc(x.month)+'</small></div>').join("")+'</div><div class="status" style="margin-top:10px">展示最近 12 次有效快照；不同日期的汇率及估值可能不同，净资产变化不等于投资回报。</div>':'<div class="note">保存至少一次含有效汇率的月度快照后显示趋势。</div>';
- $("snapshotCards").innerHTML=snapshots.length?snapshots.map(x=>'<div class="wealth-card"><b>'+esc(x.month)+" · "+esc(x.asOf)+'</b><div class="wealth-amount">'+esc(x.netWorthSGD===null?"未完成汇率折算":cashValue("SGD",x.netWorthSGD))+'</div><div class="wealth-foot">现金 '+x.cashAccounts+' 个 · 持仓 '+x.holdings+' 项 · 负债 '+x.liabilities+' 项 · SGD 结余 '+cashValue("SGD",x.sgd?.net||0)+' · CNY 结余 '+cashValue("CNY",x.cny?.net||0)+(x.hkd?' · HKD 结余 '+cashValue("HKD",x.hkd.net||0):'')+'</div></div>').join(""):emptyCard("尚未保存任何财富快照。你可以每月整理后手动保存。")
+ $("snapshotCards").innerHTML=snapshots.length?snapshots.map(x=>'<div class="wealth-card"><b>'+esc(x.month)+" · "+esc(x.asOf)+'</b><div class="wealth-amount">'+esc(x.netWorthSGD===null?"未完成汇率折算":cashValue("SGD",x.netWorthSGD))+'</div><div class="wealth-foot">现金 '+x.cashAccounts+' 个 · 持仓 '+x.holdings+' 项 · 负债 '+x.liabilities+' 项 · SGD 结余 '+cashValue("SGD",x.sgd?.net||0)+' · CNY 结余 '+cashValue("CNY",x.cny?.net||0)+(x.hkd?' · HKD 结余 '+cashValue("HKD",x.hkd.net||0):'')+'</div>'+(x.family?'<div class="wealth-foot">'+esc(x.family.label||"家属")+'：'+esc(x.family.totalSGD===null?"未完成汇率折算":cashValue("SGD",x.family.totalSGD))+'（不计入上方净资产）</div>':'')+'</div>').join(""):emptyCard("尚未保存任何财富快照。你可以每月整理后手动保存。")
 }
 function closeWealthMonth(){
  const r=reportData();
  if(!wealthEntries().length){toast("请先录入至少一个资产或负债余额，再创建快照");return}
  if(!confirm("保存 "+monthLabel(r.month)+" 截至 "+r.asOf+" 的资产快照？这不是银行已对账确认，金额取自当前手动记录。"))return;
- db.wealthSnapshots=wealthArray("wealthSnapshots");db.wealthSnapshots.push({...r,id:id(),savedAt:new Date().toISOString(),userReviewChecks:{...(db.monthChecks?.[r.month]||{})}});save();toast("财富快照已保存");
+ db.wealthSnapshots=wealthArray("wealthSnapshots");const fs=familyTotal();db.wealthSnapshots.push({...r,...(fs.count?{family:{label:familyLabel(),totalSGD:fs.total,accounts:wealthArray("familyAccounts").map(a=>({name:a.name,currency:a.currency,balance:a.balance,asOf:a.asOf}))}}:{}),id:id(),savedAt:new Date().toISOString(),userReviewChecks:{...(db.monthChecks?.[r.month]||{})}});save();toast("财富快照已保存");
 }
 function exportWealthReport(){
  const r=reportData(),snapshots=wealthArray("wealthSnapshots");const contents={format:"chengli-wealth-review-v1",current:r,reviewChecks:db.monthChecks?.[r.month]||{},history:snapshots};
