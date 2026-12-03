@@ -374,7 +374,7 @@ details.more-menu>summary::-webkit-details-marker{display:none}
 </head>
 <body>
 <div class="app">
-<aside class="side"><div class="brand"><div class="logo">澄</div><div><strong>澄理</strong><small>WEALTH MANAGEMENT</small></div></div><nav class="nav" id="sidenav"></nav><div class="side-foot">PRIVATE FINANCE WORKSPACE<br><b id="sideStatus">● 本地账本</b><br>SGD · CNY · HKD 多币种<br><span style="opacity:.65">Version 2.5.1</span></div></aside>
+<aside class="side"><div class="brand"><div class="logo">澄</div><div><strong>澄理</strong><small>WEALTH MANAGEMENT</small></div></div><nav class="nav" id="sidenav"></nav><div class="side-foot">PRIVATE FINANCE WORKSPACE<br><b id="sideStatus">● 本地账本</b><br>SGD · CNY · HKD 多币种<br><span style="opacity:.65">Version 2.5.2</span></div></aside>
 <main>
 <div class="top"><div><div class="eyebrow" id="eyebrow">PERSONAL FINANCE</div><h1 id="pageTitle">财富总览</h1><div class="muted" id="pageSubtitle">掌握净资产、资产配置与现金流的整体状况。</div></div><div class="topright"><div class="wealth-header-switch wealth-total-switch hidden" role="group" aria-label="财富总览汇总显示币种"><button type="button" class="wealth-unit-option active" data-wealth-unit="SGD" aria-pressed="true" onclick="setWealthUnit('SGD')">S$ SGD</button><button type="button" class="wealth-unit-option" data-wealth-unit="CNY" aria-pressed="false" onclick="setWealthUnit('CNY')">¥ CNY</button><button type="button" class="wealth-unit-option" data-wealth-unit="HKD" aria-pressed="false" onclick="setWealthUnit('HKD')">HK$ HKD</button></div><div class="currency-switch" role="group" aria-label="显示币种"><button type="button" class="currency-option active" data-currency="SGD" aria-pressed="true" onclick="setCurrency('SGD')">S$ <span>SGD</span></button><button type="button" class="currency-option" data-currency="CNY" aria-pressed="false" onclick="setCurrency('CNY')">¥ <span>CNY</span></button><button type="button" class="currency-option" data-currency="HKD" aria-pressed="false" onclick="setCurrency('HKD')">HK$ <span>HKD</span></button></div><button class="btn primary new-entry-btn" id="primaryQuickAction" onclick="quickAction()">＋ 记一笔</button></div></div>
 <section class="section" id="wealth">
@@ -383,7 +383,7 @@ details.more-menu>summary::-webkit-details-marker{display:none}
 <div class="card" style="margin-top:16px"><div class="row"><div><div class="section-title">财务健康指标</div><div class="section-sub">根据实际录入数据计算，不使用缺乏依据的健康评分。</div></div><button class="btn small" onclick="openHealthSettings()">设置必要支出</button></div><div id="healthMetrics" class="wealth-home-grid" style="margin-top:14px"></div></div><div class="section-title" style="margin-top:25px">银行现金与活期存款</div><div id="cashCards" class="wealth-card-list"></div><div class="row" style="margin-top:25px"><div><div class="section-title">现金管理类理财</div><div class="section-sub">独立于银行卡余额，收益不固定；只按当前持仓金额计入资产。</div></div><button class="btn" onclick="openCash(null,'cash_management')">＋ 理财产品</button></div><div id="cashManagementCards" class="wealth-card-list"></div>
 <div class="row" style="margin-top:26px"><div class="section-title">负债</div><button class="btn" onclick="openLiability()">＋ 录入负债</button></div><div id="liabilityCards" class="wealth-card-list"></div>
 <div class="row family-head" style="margin-top:26px"><div><div class="section-title" id="familyTitle">家属账户</div><div class="section-sub" id="familySummary"></div></div><div class="toolbar"><button class="btn small ghost" onclick="editFamilyLabel()">修改称呼</button><button class="btn" onclick="openFamilyAccount()">＋ 家属账户</button></div></div><div id="familyCards" class="wealth-card-list"></div>
-<div class="note" style="margin-top:17px">账户余额采用截至记录日期的手动快照。登记房贷还款时，会从扣款银行余额扣除整笔扣款，并从贷款余额扣除本金（等额本金可在贷款资料中填写每月固定本金，否则按整笔扣款）；利息计为住房支出。余额记录日期晚于扣款日时不重复扣减。信用卡还款、银行转账、证券买入卖出不能同时作为普通消费或收入重复计入净资产。银行账户请仅使用昵称，不填写完整卡号。</div></section>
+<div class="note" style="margin-top:17px">账户余额采用截至记录日期的手动快照。登记房贷还款时，扣款银行余额和贷款余额会同时减少同一金额，并记一笔住房支出；贷款余额如因提前还款等与实际不符，请手动校正。银行账户请仅使用昵称，不填写完整卡号。</div></section>
 <section class="section" id="portfolio"><div class="row"><div><div class="section-title">股票与投资持仓</div><div class="section-sub">基于起始持仓和后续买卖记录计算数量、成本、已实现及未实现盈亏。</div></div><div class="toolbar"><button class="btn" onclick="openHolding()">＋ 建立持仓</button><button class="btn primary" onclick="openInvestmentTrade()">＋ 买入 / 卖出</button></div></div><div class="card compact" style="margin:12px 0"><div class="row"><div><strong>股票行情</strong><div class="section-sub">手动更新持仓估值，报价可能延迟，不改变券商报告净值。</div></div><button class="btn primary" id="refreshQuotesBtn" onclick="refreshHoldingQuotes()">↻ 刷新股价</button></div><label style="display:flex;align-items:center;gap:7px;margin-top:9px;font-size:12px"><input type="checkbox" id="quoteDirectConsent" style="width:auto" checked onchange="setQuoteDirect(this.checked)"> 美股、港股由浏览器直连腾讯 / 东方财富行情（仅发送股票代码，无需云端）</label><label style="display:flex;align-items:center;gap:7px;margin-top:9px;font-size:12px"><input type="checkbox" id="quoteRelayConsent" style="width:auto" onchange="setQuoteRelayConsent(this.checked)"> 允许 Yahoo 行情通过 cors.dev 转发（仅股票代码）</label><div class="status" id="quoteStatus" role="status" style="margin-top:8px">尚未刷新</div></div><div id="brokerageAccountsList" class="brokerage-accounts-list"></div><div id="portfolioTotals" class="grid4" style="margin-top:16px"></div><div id="holdingsCards" class="wealth-card-list"></div><div class="card" style="margin-top:18px"><div class="row"><div><div class="section-title">股票交易记录</div><div class="section-sub">每次买入、卖出、分红独立保存，不再直接覆盖历史持仓。</div></div></div><div id="investmentTradesList" class="investment-trade-list"></div></div>
 <div class="card investment-import-panel" style="margin-top:18px">
  <div class="row"><div><div class="section-title">截图导入股票交易</div><div class="section-sub">券商委托/成交截图 · AI 辅助提取 · 逐笔核对后才记账</div></div><span class="tag">股票专用</span></div>
@@ -1139,10 +1139,9 @@ function openLiability(itemId){
  '<label><span class="field-label">未偿余额</span><input class="field" type="number" min="0" step="0.01" required name="balance" value="'+esc(x.balance)+'"></label>'+
  '<label><span class="field-label">截至日期</span><input class="field" type="date" name="asOf" required value="'+esc(x.asOf||localToday())+'"></label>'+
  '<label class="wide"><span class="field-label">备注</span><input class="field" name="note" maxlength="150" value="'+esc(x.note||"")+'"></label>'+ 
- '<label class="wide"><span class="field-label">每月固定本金（等额本金房贷填写，可选）</span><input class="field" type="number" inputmode="decimal" min="0" step="0.01" name="monthlyPrincipal" value="'+esc(x.monthlyPrincipal||"")+'" placeholder="不填则按整笔扣款减少贷款"></label>'+
  '<label class="wide"><span class="field-label">关联还款扣款账户（可选）</span><select class="field" name="repaymentAccountId"><option value="">暂不关联</option>'+wealthArray("cashAccounts").filter(a=>(a.productType||"bank")==="bank"&&a.currency===x.currency).map(a=>'<option value="'+esc(a.id)+'" '+(a.id===x.repaymentAccountId?"selected":"")+'>'+esc(a.name)+'</option>').join("")+'</select></label>'+
  '<div class="wide note">绑定实际扣款银行一次，以后每月直接登记实际扣款金额。</div><button class="btn primary wide">保存负债</button></form>');
- $("liabilityForm").onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(!numValid(d.balance)||!validISO(d.asOf)){toast("请输入有效负债和日期");return}const record={...d,balance:Number(d.balance),id:itemId||id()};if(numValid(d.monthlyPrincipal)&&Number(d.monthlyPrincipal)>0)record.monthlyPrincipal=Number(d.monthlyPrincipal);else delete record.monthlyPrincipal;db.liabilities=wealthArray("liabilities");const i=db.liabilities.findIndex(x=>x.id===itemId);if(i>=0)db.liabilities[i]=record;else db.liabilities.push(record);save();closeModal()}
+ $("liabilityForm").onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));if(!numValid(d.balance)||!validISO(d.asOf)){toast("请输入有效负债和日期");return}const record={...d,balance:Number(d.balance),id:itemId||id()};db.liabilities=wealthArray("liabilities");const i=db.liabilities.findIndex(x=>x.id===itemId);if(i>=0)db.liabilities[i]=record;else db.liabilities.push(record);save();closeModal()}
 }
 
 /* Mortgage repayment links are explicit and audited: only verified principal reduces liability. */
@@ -1159,49 +1158,33 @@ function loanRegistrationError(loan,date,amount){
  if(loanPaymentsFor(loan).some(p=>p.date===date))return "该日期已有还款登记，请先核查历史";
  return "";
 }
-// 房贷还款：生成住房支出流水，并按勾选从扣款银行余额扣除整笔金额、从贷款余额扣除本金。
-// 余额记录日期晚于扣款日时，默认不扣（说明手动余额已包含这笔扣款），避免重复扣减。
-function loanDeductDefaults(loan, account, date) {
-  return {
-    bank: !!account && (!account.asOf || account.asOf <= date),
-    loan: !loan.asOf || loan.asOf <= date
+// 房贷还款：登记一笔「住房账单」支出，同时让扣款银行余额和贷款余额减少同一金额。
+// 贷款余额由用户自己填写（可包含利息），提前还款等差异由用户手动校正。
+function applyLoanDeduction(record, loan, account) {
+  const amount = loanCents(record.total);
+  record.bank = {
+    accountId: account.id,
+    before: Number(account.balance),
+    previousAsOf: account.asOf || "",
+    amount: amount / 100
   };
-}
+  account.balance = (loanCents(account.balance) - amount) / 100;
+  if (!account.asOf || account.asOf < record.date) account.asOf = record.date;
+  record.bank.after = account.balance;
 
-function applyLoanDeduction(record, loan, account, options) {
-  const total = loanCents(record.total);
-  const principal = loanCents(options.principal);
-  if (!Number.isSafeInteger(principal) || principal <= 0 || principal > total) {
-    throw Error("本金需大于 0，且不能超过实际扣款金额");
-  }
-  record.principal = principal / 100;
-  record.interest = (total - principal) / 100;
-  if (options.deductBank) {
-    if (!account) throw Error("扣款账户不存在");
-    record.bank = {
-      accountId: account.id,
-      before: Number(account.balance),
-      previousAsOf: account.asOf || "",
-      amount: total / 100
-    };
-    account.balance = (loanCents(account.balance) - total) / 100;
-    if (!account.asOf || account.asOf < record.date) account.asOf = record.date;
-    record.bank.after = account.balance;
-  }
-  if (options.deductLoan) {
-    record.loan = {
-      before: Number(loan.balance),
-      previousAsOf: loan.asOf || "",
-      amount: principal / 100
-    };
-    loan.balance = Math.max(0, loanCents(loan.balance) - principal) / 100;
-    if (!loan.asOf || loan.asOf < record.date) loan.asOf = record.date;
-    record.loan.after = loan.balance;
-  }
+  record.loan = {
+    before: Number(loan.balance),
+    previousAsOf: loan.asOf || "",
+    amount: amount / 100
+  };
+  loan.balance = Math.max(0, loanCents(loan.balance) - amount) / 100;
+  if (!loan.asOf || loan.asOf < record.date) loan.asOf = record.date;
+  record.loan.after = loan.balance;
+
   record.mode = "applied";
 }
 
-function registerLoanPayment(loan, date, amount, existing, options) {
+function registerLoanPayment(loan, date, amount, existing) {
   const error = loanRegistrationError(loan, date, amount);
   if (error) throw Error(error);
   const account = loanBank(loan);
@@ -1217,11 +1200,9 @@ function registerLoanPayment(loan, date, amount, existing, options) {
     id: id(), loanId: loan.id, transactionId: txn.id, accountId: account.id,
     date, currency: loan.currency, total,
     originalTransaction: existing ? { ...existing } : null,
-    mode: "cashflow", recordedAt: new Date().toISOString()
+    recordedAt: new Date().toISOString()
   };
-  if (options && (options.deductBank || options.deductLoan)) {
-    applyLoanDeduction(record, loan, account, options);
-  }
+  applyLoanDeduction(record, loan, account);
   db.loanRepayments = wealthArray("loanRepayments");
   db.loanRepayments.push(record);
   Object.assign(txn, {
@@ -1229,39 +1210,19 @@ function registerLoanPayment(loan, date, amount, existing, options) {
     accountId: account.id, loanId: loan.id, loanRepaymentId: record.id
   });
   if (!existing) db.transactions.push(txn);
-  if (record.interest > 0) {
-    txn.note = "本金 " + fmtNumber(record.principal) + " · 利息 " + fmtNumber(record.interest);
-  }
   return record;
 }
 
 function loanPaymentEffect(p) {
-  const parts = [];
-  if (p.bank) parts.push("银行 −" + cashValue(p.currency, p.bank.amount));
-  if (p.loan) parts.push("贷款本金 −" + cashValue(p.currency, p.loan.amount));
-  if (p.mode === "cashflow") parts.push("未扣减余额");
-  return parts.join(" · ");
+  if (p.mode === "cashflow") return "未扣减余额";
+  if (p.mode === "applied") return "银行和贷款各 −" + cashValue(p.currency, p.total);
+  return "";
 }
 
-// 本次扣款中的本金：等额本金房贷用贷款资料里的「每月固定本金」，没填则等于整笔扣款
-function loanPrincipalFor(loan, amount) {
-  const fixed = Number(loan.monthlyPrincipal);
-  return fixed > 0 ? Math.min(fixed, Number(amount)) : Number(amount);
-}
-
-// 登记后余额会怎么变，用一句话告诉用户
-function loanPlanText(loan, account, date, amount) {
-  if (!(Number(amount) > 0)) return "";
-  const defaults = loanDeductDefaults(loan, account, date);
-  const principal = loanPrincipalFor(loan, amount);
-  const lines = [];
-  lines.push(defaults.bank
-    ? "「" + account.name + "」余额 −" + cashValue(loan.currency, amount) + " → " + cashValue(loan.currency, Number(account.balance) - Number(amount))
-    : "「" + account.name + "」余额记录于 " + account.asOf + "，晚于扣款日，已包含这笔扣款，不再扣减");
-  lines.push(defaults.loan
-    ? "贷款余额 −" + cashValue(loan.currency, principal) + (Number(loan.monthlyPrincipal) > 0 ? "（固定本金，利息 " + cashValue(loan.currency, Number(amount) - principal) + " 计为支出）" : "") + " → " + cashValue(loan.currency, Math.max(0, Number(loan.balance) - principal))
-    : "贷款余额记录于 " + loan.asOf + "，晚于扣款日，不再扣减");
-  return lines.join("\n");
+function loanPlanText(loan, account, amount) {
+  if (!(Number(amount) > 0) || !account) return "";
+  return "「" + account.name + "」余额 " + cashValue(loan.currency, account.balance) + " → " + cashValue(loan.currency, Number(account.balance) - Number(amount)) +
+    "\n贷款余额 " + cashValue(loan.currency, loan.balance) + " → " + cashValue(loan.currency, Math.max(0, Number(loan.balance) - Number(amount)));
 }
 
 function openLoanRepayment(loanId) {
@@ -1287,19 +1248,15 @@ function openLoanRepayment(loanId) {
     '<form class="form-grid" id="loanPaymentForm">' +
     '<label><span class="field-label">扣款日期</span><input class="field" required type="date" name="date" max="' + esc(localToday()) + '" value="' + esc(localToday()) + '"></label>' +
     '<label><span class="field-label">实际扣款金额 (' + cur + ')</span><input class="field" type="number" inputmode="decimal" min="0.01" step="0.01" required name="amount" placeholder="银行实际扣款"></label>' +
-    '<div class="wide loan-plan" id="loanPlan"></div>' +
-    (Number(loan.monthlyPrincipal) > 0 ? '' : '<div class="wide section-sub">等额本金房贷可在「编辑」贷款里填写每月固定本金，贷款余额就只扣本金。</div>') +
+    '<div class="wide loan-plan" id="loanPlan" style="display:none"></div>' +
     '<button class="btn primary wide" type="submit" ' + (account ? "" : "disabled") + '>确认登记</button></form>' + history);
 
   const form = $("loanPaymentForm");
-  const refresh = () => {
-    const plan = account ? loanPlanText(loan, account, form.elements.date.value, form.elements.amount.value) : "";
+  form.elements.amount.addEventListener("input", () => {
+    const plan = loanPlanText(loan, account, form.elements.amount.value);
     $("loanPlan").textContent = plan;
     $("loanPlan").style.display = plan ? "" : "none";
-  };
-  form.elements.date.addEventListener("change", refresh);
-  form.elements.amount.addEventListener("input", refresh);
-  refresh();
+  });
 
   form.onsubmit = e => {
     e.preventDefault();
@@ -1316,50 +1273,30 @@ function openLoanRepayment(loanId) {
       existing = candidates[0];
     }
     if (loanPaymentsFor(loan).some(p => p.date.slice(0, 7) === d.date.slice(0, 7)) && !confirm("本月已有还款登记，确认是另一笔实际扣款？")) return;
-    const defaults = loanDeductDefaults(loan, account, d.date);
     try {
-      registerLoanPayment(loan, d.date, d.amount, existing, {
-        principal: loanPrincipalFor(loan, d.amount),
-        deductBank: defaults.bank,
-        deductLoan: defaults.loan
-      });
+      registerLoanPayment(loan, d.date, d.amount, existing);
       recordEntry(1, "房贷还款登记");
       save();
       closeModal();
-      toast("已登记还款并更新余额");
+      toast("已登记，银行和贷款余额已同时减少");
     } catch (err) {
       toast(err.message);
     }
   };
 }
 
-// 旧版只记了流水的还款：补做余额扣减
+// 旧版只记了流水、没扣余额的还款：补扣
 function openLoanCatchUp(repaymentId) {
   const p = wealthArray("loanRepayments").find(x => x.id === repaymentId);
   if (!p || p.mode !== "cashflow") return;
   const loan = wealthArray("liabilities").find(x => x.id === p.loanId);
   const account = loan && loanBank(loan);
   if (!loan || !account) { toast("找不到贷款或扣款账户"); return; }
-  const defaults = loanDeductDefaults(loan, account, p.date);
-  if (!defaults.bank && !defaults.loan) {
-    toast("银行和贷款余额的记录日期都晚于这笔扣款，已包含在内，无需补扣");
-    return;
-  }
-  if (!confirm("补扣 " + p.date + " 这笔 " + cashValue(p.currency, p.total) + " 的余额？\n\n" + loanPlanText(loan, account, p.date, p.total))) return;
-  try {
-    applyLoanDeduction(p, loan, account, {
-      principal: loanPrincipalFor(loan, p.total),
-      deductBank: defaults.bank,
-      deductLoan: defaults.loan
-    });
-    const txn = db.transactions.find(t => t.id === p.transactionId);
-    if (txn && p.interest > 0) txn.note = "本金 " + fmtNumber(p.principal) + " · 利息 " + fmtNumber(p.interest);
-    save();
-    closeModal();
-    toast("已补扣余额");
-  } catch (err) {
-    toast(err.message);
-  }
+  if (!confirm("补扣 " + p.date + " 这笔 " + cashValue(p.currency, p.total) + "？\n\n" + loanPlanText(loan, account, p.total))) return;
+  applyLoanDeduction(p, loan, account);
+  save();
+  closeModal();
+  toast("已补扣，银行和贷款余额已同时减少");
 }
 
 function undoLoanRepayment(repaymentId) {
